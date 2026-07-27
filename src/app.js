@@ -1,5 +1,6 @@
 import express from "express";
 import { books, tasks } from "./dataStore.js";
+import { log } from "./logger.js";
 
 import {
   isValidStatus,
@@ -10,6 +11,20 @@ import {
 const app = express();
 
 app.use(express.json());
+
+app.use((req, res, next) => {
+  res.on("finish", () => {
+    const level = res.statusCode >= 400 ? "ERROR" : "INFO";
+
+    log(level, "HTTP request completed", {
+      method: req.method,
+      path: req.originalUrl,
+      statusCode: res.statusCode,
+    });
+  });
+
+  next();
+});
 
 // API status
 app.get("/", (req, res) => {
@@ -166,4 +181,15 @@ app.delete("/api/tasks/:id", (req, res) => {
   res.status(200).json(deletedTask[0]);
 });
 
+// Handle unexpected server errors
+app.use((err, req, res, next) => {
+  log("ERROR", "Unexpected server error", {
+    method: req.method,
+    path: req.originalUrl,
+  });
+
+  res.status(500).json({
+    message: "An unexpected error occurred",
+  });
+});
 export default app;

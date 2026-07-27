@@ -1,0 +1,12 @@
+{"timestamp":"2026-07-27T13:54:55.886Z","level":"ERROR","message":"HTTP request completed","method":"GET","path":"/api/books/999","statusCode":404}
+{"timestamp":"2026-07-27T13:54:56.288Z","level":"ERROR","message":"HTTP request completed","method":"GET","path":"/favicon.ico","statusCode":404}
+{"timestamp":"2026-07-27T13:55:15.493Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/api/books","statusCode":304}
+{"timestamp":"2026-07-27T13:55:15.648Z","level":"ERROR","message":"HTTP request completed","method":"GET","path":"/favicon.ico","statusCode":404}
+{"timestamp":"2026-07-27T13:59:05.574Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/","statusCode":200}
+{"timestamp":"2026-07-27T13:59:05.605Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/api/books","statusCode":200}
+{"timestamp":"2026-07-27T13:59:05.615Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/api/books/1","statusCode":200}
+{"timestamp":"2026-07-27T13:59:05.622Z","level":"ERROR","message":"HTTP request completed","method":"GET","path":"/api/books/999","statusCode":404}
+{"timestamp":"2026-07-27T13:59:18.989Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/","statusCode":200}
+{"timestamp":"2026-07-27T13:59:19.009Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/api/books","statusCode":200}
+{"timestamp":"2026-07-27T13:59:19.020Z","level":"INFO","message":"HTTP request completed","method":"GET","path":"/api/books/1","statusCode":200}
+{"timestamp":"2026-07-27T13:59:19.029Z","level":"ERROR","message":"HTTP request completed","method":"GET","path":"/api/books/999","statusCode":404}
