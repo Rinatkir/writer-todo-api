@@ -99,8 +99,14 @@ app.post("/api/tasks", (req, res) => {
     });
   }
 
+  const newTaskId =
+    tasks.reduce(
+      (largestId, task) => Math.max(largestId, task.id),
+      0
+    ) + 1;
+
   const newTask = {
-    id: tasks.length + 1,
+    id: newTaskId,
     bookId: 1,
     text: text.trim(),
     completed: false,
@@ -109,6 +115,38 @@ app.post("/api/tasks", (req, res) => {
   tasks.push(newTask);
 
   res.status(201).json(newTask);
+});
+
+app.patch("/api/tasks/:id/complete", (req, res) => {
+  const taskId = Number(req.params.id);
+  const task = tasks.find((currentTask) => currentTask.id === taskId);
+
+  if (!task) {
+    return res.status(404).json({
+      message: "Task not found",
+    });
+  }
+
+  task.completed = true;
+
+  res.status(200).json(task);
+});
+
+app.delete("/api/tasks/:id", (req, res) => {
+  const taskId = Number(req.params.id);
+  const taskIndex = tasks.findIndex(
+    (currentTask) => currentTask.id === taskId
+  );
+
+  if (taskIndex === -1) {
+    return res.status(404).json({
+      message: "Task not found",
+    });
+  }
+
+  const deletedTask = tasks.splice(taskIndex, 1);
+
+  res.status(200).json(deletedTask[0]);
 });
 
 export default app;
