@@ -1,23 +1,35 @@
 import express from "express";
 import { books, tasks } from "./dataStore.js";
 
+import {
+  isValidStatus,
+  isNonNegativeInteger,
+  isValidTaskText,
+} from "./validators.js";
+
 const app = express();
 
 app.use(express.json());
 
+// API status
 app.get("/", (req, res) => {
   res.status(200).json({
     message: "Writer Todo API is running",
   });
 });
 
+// Get all books
 app.get("/api/books", (req, res) => {
   res.status(200).json(books);
 });
 
+// Get one book
 app.get("/api/books/:id", (req, res) => {
   const bookId = Number(req.params.id);
-  const book = books.find((currentBook) => currentBook.id === bookId);
+
+  const book = books.find(
+    (currentBook) => currentBook.id === bookId
+  );
 
   if (!book) {
     return res.status(404).json({
@@ -28,9 +40,13 @@ app.get("/api/books/:id", (req, res) => {
   res.status(200).json(book);
 });
 
+// Update one book
 app.patch("/api/books/:id", (req, res) => {
   const bookId = Number(req.params.id);
-  const book = books.find((currentBook) => currentBook.id === bookId);
+
+  const book = books.find(
+    (currentBook) => currentBook.id === bookId
+  );
 
   if (!book) {
     return res.status(404).json({
@@ -40,14 +56,7 @@ app.patch("/api/books/:id", (req, res) => {
 
   const { status, wordCount, chapterCount } = req.body;
 
-  const allowedStatuses = [
-    "Not started",
-    "On Hold",
-    "In progress",
-    "Done",
-  ];
-
-  if (status !== undefined && !allowedStatuses.includes(status)) {
+  if (status !== undefined && !isValidStatus(status)) {
     return res.status(400).json({
       message: "Invalid book status",
     });
@@ -55,7 +64,7 @@ app.patch("/api/books/:id", (req, res) => {
 
   if (
     wordCount !== undefined &&
-    (!Number.isInteger(wordCount) || wordCount < 0)
+    !isNonNegativeInteger(wordCount)
   ) {
     return res.status(400).json({
       message: "Word count must be a non-negative integer",
@@ -64,7 +73,7 @@ app.patch("/api/books/:id", (req, res) => {
 
   if (
     chapterCount !== undefined &&
-    (!Number.isInteger(chapterCount) || chapterCount < 0)
+    !isNonNegativeInteger(chapterCount)
   ) {
     return res.status(400).json({
       message: "Chapter count must be a non-negative integer",
@@ -86,14 +95,16 @@ app.patch("/api/books/:id", (req, res) => {
   res.status(200).json(book);
 });
 
+// Get all writing tasks
 app.get("/api/tasks", (req, res) => {
   res.status(200).json(tasks);
 });
 
+// Create a writing task
 app.post("/api/tasks", (req, res) => {
   const { text } = req.body;
 
-  if (typeof text !== "string" || text.trim() === "") {
+  if (!isValidTaskText(text)) {
     return res.status(400).json({
       message: "Task text is required",
     });
@@ -117,9 +128,13 @@ app.post("/api/tasks", (req, res) => {
   res.status(201).json(newTask);
 });
 
+// Mark a writing task as completed
 app.patch("/api/tasks/:id/complete", (req, res) => {
   const taskId = Number(req.params.id);
-  const task = tasks.find((currentTask) => currentTask.id === taskId);
+
+  const task = tasks.find(
+    (currentTask) => currentTask.id === taskId
+  );
 
   if (!task) {
     return res.status(404).json({
@@ -132,8 +147,10 @@ app.patch("/api/tasks/:id/complete", (req, res) => {
   res.status(200).json(task);
 });
 
+// Delete a writing task
 app.delete("/api/tasks/:id", (req, res) => {
   const taskId = Number(req.params.id);
+
   const taskIndex = tasks.findIndex(
     (currentTask) => currentTask.id === taskId
   );
