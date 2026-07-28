@@ -1,0 +1,29 @@
+{
+  "name": "writer-todo-api",
+  "version": "1.0.0",
+  "description": "A simple backend API for managing one book, its writing progress, and writing tasks.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rinatkir/writer-todo-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Rinatkir/writer-todo-api/issues"
+  },
+  "homepage": "https://github.com/Rinatkir/writer-todo-api#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
